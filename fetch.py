@@ -24,9 +24,17 @@ kpf=json.loads(get("https://services.swpc.noaa.gov/products/noaa-planetary-k-ind
 kp_next=[k for k in kpf if k.get("observed")!="observed"][:3]
 kp_max=max([k["kp"] for k in kp_next] or [0])
 out={"updated":now.isoformat(timespec="minutes"),"kp_forecast_max_next9h":kp_max,"towns":[]}
+def num(x):
+    return isinstance(x,(int,float)) and not isinstance(x,bool)
 for name,place,lat,lon,st in TOWNS:
-    s=r[st]; R=s["R-index"]; lo,hi=s["Limit value lower"],s["Limit value higher"]
-    activity=min(1,max(0,(R-0.5*lo)/(hi-0.5*lo)))          # 0..1 from live magnetometer
+    s=r.get(st) or {}
+    R,lo,hi=s.get("R-index"),s.get("Limit value lower"),s.get("Limit value higher")
+    if num(R) and num(lo) and num(hi) and hi!=0.5*lo:
+        activity=min(1,max(0,(R-0.5*lo)/(hi-0.5*lo)))      # 0..1 from live magnetometer
+        mag=f"{s['Station']} activity {s['Probability of auroras'].split(' probability')[0].lower()} (R={R})"
+    else:
+        activity=0                                              # no usable magnetometer reading
+        mag="magnetometer data unavailable"
     activity=max(activity,min(1,(kp_max-2)/4)*0.7)           # Kp forecast floor
     cc=clouds(place); cloud=cc[0][1] if cc else 50
     elev=sun_elev(lat,lon,now); dark=1 if elev<-12 else (0.5 if elev<-6 else 0)
@@ -34,7 +42,7 @@ for name,place,lat,lon,st in TOWNS:
     verdict="Good" if score>=40 else "Possible" if score>=15 else "Unlikely"
     why=[]
     if dark==0: why.append("too bright")
-    why.append(f"{int(cloud)}% cloud"); why.append(f"{s['Station']} activity {s['Probability of auroras'].split(' probability')[0].lower()} (R={R})")
-    out["towns"].append(dict(name=name,verdict=verdict,score=score,reason=", ".join(why),cloud_next6h=cc[:6],station=s["Station"],r_index=R,sun_elev=round(elev,1)))
+    why.append(f"{int(cloud)}% cloud"); why.append(mag)
+    out["towns"].append(dict(name=name,verdict=verdict,score=score,reason=", ".join(why),cloud_next6h=cc[:6],station=s.get("Station"),r_index=R if num(R) else None,sun_elev=round(elev,1)))
 json.dump(out,open("data.json","w"),ensure_ascii=False,indent=1)
 print(json.dumps({t["name"]:(t["verdict"],t["score"],t["reason"]) for t in out["towns"]},ensure_ascii=False),"Kp max",kp_max)
