@@ -1,111 +1,111 @@
 {
- "updated": "2026-12-19T02:40+00:00",
- "kp_forecast_max_next9h": 2.0,
+ "updated": "2026-12-19T08:36+00:00",
+ "kp_forecast_max_next9h": 1.67,
  "towns": [
   {
    "name": "Rovaniemi",
    "verdict": "Unlikely",
    "score": 0,
-   "reason": "100% cloud, Ranua activity low (R=6)",
+   "reason": "too bright, 100% cloud, Ranua activity low (R=12)",
    "cloud_next6h": [
     [
-     "2026-12-19T03:00:00Z",
+     "2026-12-19T09:00:00Z",
      100.0
     ],
     [
-     "2026-12-19T04:00:00Z",
+     "2026-12-19T10:00:00Z",
      100.0
     ],
     [
-     "2026-12-19T05:00:00Z",
+     "2026-12-19T11:00:00Z",
      100.0
     ],
     [
-     "2026-12-19T06:00:00Z",
+     "2026-12-19T12:00:00Z",
      100.0
     ],
     [
-     "2026-12-19T07:00:00Z",
+     "2026-12-19T13:00:00Z",
      100.0
     ],
     [
-     "2026-12-19T08:00:00Z",
+     "2026-12-19T14:00:00Z",
      100.0
     ]
    ],
    "station": "Ranua",
-   "r_index": 6,
-   "sun_elev": -30.6
+   "r_index": 12,
+   "sun_elev": -1.8
   },
   {
    "name": "Levi",
    "verdict": "Unlikely",
    "score": 0,
-   "reason": "100% cloud, magnetometer data unavailable",
+   "reason": "too bright, 100% cloud, magnetometer data unavailable",
    "cloud_next6h": [
     [
-     "2026-12-19T03:00:00Z",
+     "2026-12-19T09:00:00Z",
      100.0
     ],
     [
-     "2026-12-19T04:00:00Z",
+     "2026-12-19T10:00:00Z",
      100.0
     ],
     [
-     "2026-12-19T05:00:00Z",
+     "2026-12-19T11:00:00Z",
      100.0
     ],
     [
-     "2026-12-19T06:00:00Z",
+     "2026-12-19T12:00:00Z",
      100.0
     ],
     [
-     "2026-12-19T07:00:00Z",
+     "2026-12-19T13:00:00Z",
      100.0
     ],
     [
-     "2026-12-19T08:00:00Z",
+     "2026-12-19T14:00:00Z",
      100.0
     ]
    ],
    "station": "Muonio",
    "r_index": null,
-   "sun_elev": -30.6
+   "sun_elev": -3.1
   },
   {
    "name": "Saariselkä",
    "verdict": "Unlikely",
    "score": 0,
-   "reason": "100% cloud, Ivalo activity low (R=6)",
+   "reason": "too bright, 100% cloud, Ivalo activity low (R=17)",
    "cloud_next6h": [
     [
-     "2026-12-19T03:00:00Z",
+     "2026-12-19T09:00:00Z",
      100.0
     ],
     [
-     "2026-12-19T04:00:00Z",
+     "2026-12-19T10:00:00Z",
      100.0
     ],
     [
-     "2026-12-19T05:00:00Z",
+     "2026-12-19T11:00:00Z",
      100.0
     ],
     [
-     "2026-12-19T06:00:00Z",
+     "2026-12-19T12:00:00Z",
      100.0
     ],
     [
-     "2026-12-19T07:00:00Z",
+     "2026-12-19T13:00:00Z",
      100.0
     ],
     [
-     "2026-12-19T08:00:00Z",
+     "2026-12-19T14:00:00Z",
      100.0
     ]
    ],
    "station": "Ivalo",
-   "r_index": 6,
-   "sun_elev": -29.6
+   "r_index": 17,
+   "sun_elev": -3.3
   }
  ]
 }
